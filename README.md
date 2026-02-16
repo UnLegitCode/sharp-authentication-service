@@ -182,8 +182,8 @@ https://localhost:8080/swagger
 ### 1. Клонирование репозитория
 
 ```bash
-git clone <repository-url>
-cd <project-folder>
+git clone https://github.com/UnLegitCode/sharp-authentication-service.git
+cd sharp-authentication-service
 ```
 
 ### 2. Запуск
