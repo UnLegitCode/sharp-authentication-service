@@ -10,6 +10,11 @@ public class AuthenticationService(IUserDataAccessStrategy dataAccessStrategy, P
 
     public void Register(string username, string password)
     {
+        if (dataAccessStrategy.Exists(username))
+        {
+            throw new UserAlreadyExists();
+        }
+        
         var user = new User
         {
             Username = username,

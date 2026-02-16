@@ -45,9 +45,16 @@ app.MapGet("/isRegistered", (string username) =>
     })
     .WithName("IsRegistered");
 
-app.MapPost("/register", (UserRequest request) =>
+app.MapPost("/register", (UserRequest request, HttpContext context) =>
 {
-    authenticationService.Register(request.Username, request.Password);
+    try
+    {
+        authenticationService.Register(request.Username, request.Password);
+    }
+    catch (UserAlreadyExists)
+    {
+        context.Response.StatusCode = StatusCodes.Status400BadRequest;
+    }
 }).WithName("Register");
 
 app.MapPost("/verify", async (UserRequest request, HttpContext context) =>
