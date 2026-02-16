@@ -1,7 +1,5 @@
 # 🔐 Authentication Web Service (ASP.NET 9.0)
 
----
-
 ## 🚀 Технологический стек
 
 * ⚙️ **ASP.NET 9.0**
